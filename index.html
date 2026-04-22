@@ -1,0 +1,813 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Dr. Julio Sepúlveda — Ginecología · Uroginecología · Piso Pélvico</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg: oklch(0.975 0.008 80);
+    --bg-2: oklch(0.955 0.015 75);
+    --ink: oklch(0.22 0.015 160);
+    --ink-2: oklch(0.38 0.015 160);
+    --muted: oklch(0.55 0.012 160);
+    --line: oklch(0.88 0.012 80);
+    --sage: oklch(0.38 0.045 160);
+    --sage-2: oklch(0.52 0.055 160);
+    --clay: oklch(0.62 0.085 40);
+    --cream: oklch(0.93 0.02 75);
+    --wsp: #25D366;
+    --serif: "Instrument Serif", "Times New Roman", serif;
+    --sans: "Inter", system-ui, sans-serif;
+  }
+  *{ box-sizing: border-box; margin:0; padding:0; }
+  html{ scroll-behavior: smooth; }
+  body{
+    font-family: var(--sans);
+    color: var(--ink);
+    background: var(--bg);
+    font-size: 17px;
+    line-height: 1.6;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+  }
+  img{ display:block; max-width:100%; }
+  a{ color: inherit; text-decoration: none; }
+  .wrap{ width: min(1180px, 92vw); margin: 0 auto; }
+
+  /* ————— NAV ————— */
+  nav.top{
+    position: sticky; top: 0; z-index: 40;
+    background: color-mix(in oklch, var(--bg) 88%, transparent);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  nav.top .wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    padding: 18px 0;
+  }
+  .brand{
+    display:flex; align-items:baseline; gap:10px;
+    font-family: var(--serif); font-size: 22px; letter-spacing:-0.01em;
+    white-space: nowrap;
+  }
+  @media (max-width: 520px){ .brand small{ display:none; } }
+  .brand em{ font-style: italic; color: var(--sage); }
+  .brand small{
+    font-family: var(--sans); font-size: 11px; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--muted); font-weight: 500;
+  }
+  nav.top ul{
+    display:flex; gap: 34px; list-style:none;
+    font-size: 14px; color: var(--ink-2);
+  }
+  nav.top ul a{ transition: color .2s; }
+  nav.top ul a:hover{ color: var(--sage); }
+  .nav-cta{
+    display:inline-flex; align-items:center; gap:8px;
+    padding: 10px 18px; border-radius: 999px;
+    background: var(--sage); color: var(--bg);
+    font-size: 13px; font-weight: 500; letter-spacing: 0.01em;
+    transition: background .2s;
+  }
+  .nav-cta:hover{ background: var(--ink); }
+  @media (max-width: 860px){ nav.top ul{ display:none; } }
+
+  /* ————— HERO ————— */
+  header.hero{
+    padding: 72px 0 96px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-grid{
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 72px;
+    align-items: center;
+  }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:10px;
+    font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--sage); font-weight: 500;
+    margin-bottom: 28px;
+  }
+  .eyebrow::before{
+    content:""; width: 28px; height: 1px; background: var(--sage);
+  }
+  h1.display{
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(44px, 6.4vw, 84px);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin-bottom: 28px;
+  }
+  h1.display em{ font-style: italic; color: var(--sage); }
+  .lede{
+    font-size: 18px; color: var(--ink-2);
+    max-width: 52ch;
+    margin-bottom: 40px;
+  }
+  .cta-row{ display:flex; gap: 14px; flex-wrap: wrap; align-items:center; }
+  .btn{
+    display:inline-flex; align-items:center; gap:10px;
+    padding: 16px 28px;
+    border-radius: 4px;
+    font-size: 14px; font-weight: 500;
+    transition: all .2s;
+    border: 1px solid transparent;
+    cursor: pointer;
+  }
+  .btn-primary{
+    background: var(--ink); color: var(--bg);
+  }
+  .btn-primary:hover{ background: var(--sage); }
+  .btn-ghost{
+    background: transparent; color: var(--ink);
+    border-color: var(--line);
+  }
+  .btn-ghost:hover{ border-color: var(--ink); }
+
+  .portrait{
+    position: relative;
+    aspect-ratio: 4 / 5;
+    border-radius: 2px;
+    overflow: hidden;
+    background: var(--bg-2);
+  }
+  .portrait img{ width:100%; height:100%; object-fit: cover; object-position: center 15%; }
+  .portrait::after{
+    content:""; position:absolute; inset:0;
+    background: linear-gradient(180deg, transparent 60%, color-mix(in oklch, var(--ink) 35%, transparent));
+    pointer-events: none;
+  }
+  .portrait-tag{
+    position: absolute; left: 24px; bottom: 24px; z-index: 2;
+    color: var(--bg);
+    font-family: var(--serif);
+    font-size: 22px; letter-spacing: -0.01em;
+    line-height: 1.2;
+  }
+  .portrait-tag span{
+    display:block;
+    font-family: var(--sans); font-size: 11px; letter-spacing: 0.16em;
+    text-transform: uppercase; opacity: 0.85; margin-top: 6px;
+    font-weight: 400;
+  }
+
+  @media (max-width: 880px){
+    .hero-grid{ grid-template-columns: 1fr; gap: 48px; }
+    header.hero{ padding: 48px 0 64px; }
+  }
+
+  /* ————— QUICK FACTS ————— */
+  .facts{
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    background: var(--bg-2);
+  }
+  .facts .wrap{
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+  }
+  .fact{
+    padding: 34px 28px 34px 0;
+    border-right: 1px solid var(--line);
+  }
+  .fact:last-child{ border-right: none; }
+  .fact:not(:first-child){ padding-left: 28px; }
+  .fact-num{
+    font-family: var(--serif); font-size: 40px; line-height:1;
+    color: var(--sage); letter-spacing: -0.02em;
+  }
+  .fact-num em{ font-style: italic; }
+  .fact-label{
+    margin-top: 10px;
+    font-size: 13px; color: var(--ink-2);
+    letter-spacing: 0.01em;
+  }
+  @media (max-width: 760px){
+    .facts .wrap{ grid-template-columns: repeat(2, 1fr); }
+    .fact:nth-child(2){ border-right: none; }
+    .fact:nth-child(3), .fact:nth-child(4){ border-top: 1px solid var(--line); }
+  }
+
+  /* ————— SECTION BASE ————— */
+  section{ padding: 110px 0; }
+  .s-label{
+    display:flex; align-items:center; gap: 12px;
+    font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--sage); font-weight: 500;
+    margin-bottom: 24px;
+  }
+  .s-label .dot{ width:6px; height:6px; border-radius:50%; background: var(--sage); }
+  h2.section-title{
+    font-family: var(--serif); font-weight: 400;
+    font-size: clamp(36px, 4.6vw, 56px);
+    line-height: 1.05; letter-spacing: -0.02em;
+    max-width: 18ch;
+    margin-bottom: 24px;
+  }
+  h2.section-title em{ font-style: italic; color: var(--sage); }
+  .s-lede{
+    font-size: 18px; color: var(--ink-2);
+    max-width: 58ch;
+  }
+
+  /* ————— ABOUT ————— */
+  .about-grid{
+    display: grid; grid-template-columns: 1fr 1.2fr; gap: 80px;
+    margin-top: 56px;
+    align-items: start;
+  }
+  .about-copy p{ margin-bottom: 18px; color: var(--ink-2); }
+  .about-copy p strong{ color: var(--ink); font-weight: 500; }
+  .creds{
+    list-style: none;
+    border-top: 1px solid var(--line);
+    margin-top: 36px;
+  }
+  .creds li{
+    display:flex; justify-content:space-between; gap: 24px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 15px;
+  }
+  .creds li span:first-child{ color: var(--ink); font-weight: 500; }
+  .creds li span:last-child{ color: var(--muted); text-align:right; }
+  @media (max-width: 880px){ .about-grid{ grid-template-columns: 1fr; gap: 40px; } }
+
+  /* ————— SERVICES ————— */
+  #servicios{ background: var(--bg-2); }
+  .svc-grid{
+    margin-top: 64px;
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    border-top: 1px solid var(--line);
+    border-left: 1px solid var(--line);
+  }
+  .svc{
+    padding: 40px 36px 44px;
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    background: var(--bg);
+    transition: background .25s;
+  }
+  .svc:hover{ background: var(--cream); }
+  .svc-num{
+    font-family: var(--serif); font-size: 15px; font-style: italic;
+    color: var(--sage); margin-bottom: 20px;
+  }
+  .svc h3{
+    font-family: var(--serif); font-weight: 400;
+    font-size: 26px; letter-spacing: -0.01em;
+    line-height: 1.15;
+    margin-bottom: 12px;
+  }
+  .svc p{ font-size: 14.5px; color: var(--ink-2); line-height: 1.55; }
+  @media (max-width: 880px){ .svc-grid{ grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px){ .svc-grid{ grid-template-columns: 1fr; } }
+
+  /* ————— APPROACH / DIFFERENTIALS ————— */
+  .approach-grid{
+    margin-top: 72px;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 64px 80px;
+  }
+  .diff{
+    padding-top: 28px;
+    border-top: 1px solid var(--ink);
+  }
+  .diff-k{
+    font-family: var(--serif); font-size: 15px; font-style: italic;
+    color: var(--sage); margin-bottom: 14px;
+  }
+  .diff h3{
+    font-family: var(--serif); font-weight: 400;
+    font-size: 30px; letter-spacing: -0.01em; line-height: 1.1;
+    margin-bottom: 14px;
+  }
+  .diff p{ font-size: 15.5px; color: var(--ink-2); }
+  @media (max-width: 760px){ .approach-grid{ grid-template-columns: 1fr; gap: 36px; } }
+
+  /* ————— PULLQUOTE ————— */
+  .pull{
+    background: var(--sage);
+    color: var(--bg);
+    padding: 120px 0;
+  }
+  .pull .wrap{ max-width: 900px; }
+  .pull blockquote{
+    font-family: var(--serif); font-weight: 400;
+    font-size: clamp(32px, 4.2vw, 52px);
+    line-height: 1.18; letter-spacing: -0.015em;
+  }
+  .pull blockquote em{ font-style: italic; opacity: 0.85; }
+  .pull .attr{
+    margin-top: 40px;
+    font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase;
+    opacity: 0.75;
+  }
+
+  /* ————— FAQ ————— */
+  .faq-list{ margin-top: 56px; border-top: 1px solid var(--line); }
+  .faq{
+    border-bottom: 1px solid var(--line);
+  }
+  .faq summary{
+    list-style: none;
+    cursor: pointer;
+    padding: 28px 40px 28px 0;
+    position: relative;
+    font-family: var(--serif); font-size: 24px; font-weight: 400;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    transition: color .2s;
+  }
+  .faq summary::-webkit-details-marker{ display:none; }
+  .faq summary::after{
+    content:"+"; position:absolute; right: 4px; top: 50%;
+    transform: translateY(-50%);
+    font-family: var(--sans); font-size: 22px; font-weight: 300;
+    color: var(--sage);
+    transition: transform .25s;
+  }
+  .faq[open] summary::after{ content:"–"; }
+  .faq summary:hover{ color: var(--sage); }
+  .faq-body{
+    padding: 0 80px 32px 0;
+    color: var(--ink-2);
+    font-size: 16px;
+    max-width: 72ch;
+  }
+
+  /* ————— CONTACT ————— */
+  #contacto{
+    background: var(--ink);
+    color: var(--bg);
+  }
+  #contacto .s-label{ color: color-mix(in oklch, var(--bg) 70%, transparent); }
+  #contacto .s-label .dot{ background: var(--clay); }
+  #contacto h2.section-title{ color: var(--bg); }
+  #contacto h2.section-title em{ color: var(--clay); }
+  .contact-grid{
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    margin-top: 64px;
+    align-items: start;
+  }
+  .contact-card{
+    border-top: 1px solid color-mix(in oklch, var(--bg) 20%, transparent);
+    padding-top: 28px;
+    margin-bottom: 28px;
+  }
+  .contact-card .k{
+    font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase;
+    color: color-mix(in oklch, var(--bg) 60%, transparent);
+    margin-bottom: 10px;
+  }
+  .contact-card .v{
+    font-family: var(--serif); font-size: 28px; letter-spacing: -0.01em;
+    color: var(--bg);
+  }
+  .contact-card .v a:hover{ color: var(--clay); }
+  .contact-card .sub{
+    font-size: 14px; color: color-mix(in oklch, var(--bg) 70%, transparent);
+    margin-top: 6px;
+  }
+  .contact-note{
+    background: color-mix(in oklch, var(--bg) 8%, transparent);
+    border: 1px solid color-mix(in oklch, var(--bg) 18%, transparent);
+    padding: 36px 34px;
+  }
+  .contact-note h4{
+    font-family: var(--serif); font-weight: 400;
+    font-size: 26px; letter-spacing: -0.01em;
+    margin-bottom: 14px;
+  }
+  .contact-note p{
+    color: color-mix(in oklch, var(--bg) 78%, transparent);
+    font-size: 15px; margin-bottom: 18px;
+  }
+  .contact-note .btn-clay{
+    display:inline-flex; align-items:center; gap: 10px;
+    padding: 14px 22px; background: var(--clay); color: var(--bg);
+    font-size: 14px; font-weight: 500; border-radius: 3px;
+    transition: background .2s;
+  }
+  .contact-note .btn-clay:hover{ background: var(--bg); color: var(--ink); }
+  @media (max-width: 880px){ .contact-grid{ grid-template-columns: 1fr; gap: 40px; } }
+
+  /* ————— FOOTER ————— */
+  footer{
+    background: var(--ink);
+    color: color-mix(in oklch, var(--bg) 55%, transparent);
+    padding: 40px 0;
+    border-top: 1px solid color-mix(in oklch, var(--bg) 12%, transparent);
+    font-size: 13px;
+  }
+  footer .wrap{
+    display:flex; justify-content: space-between; align-items: center;
+    gap: 24px; flex-wrap: wrap;
+  }
+  footer .brand{ color: var(--bg); font-size: 18px; }
+  footer .brand small{ color: color-mix(in oklch, var(--bg) 55%, transparent); }
+
+  /* ————— WHATSAPP FAB ————— */
+  .wsp-fab{
+    position: fixed;
+    right: 24px; bottom: 24px;
+    z-index: 60;
+    display:inline-flex; align-items:center; gap: 12px;
+    padding: 14px 20px 14px 16px;
+    background: var(--wsp);
+    color: #fff;
+    border-radius: 999px;
+    font-size: 14px; font-weight: 500;
+    box-shadow: 0 12px 32px -8px color-mix(in oklch, var(--wsp) 55%, transparent),
+                0 4px 12px -4px rgba(0,0,0,0.12);
+    transition: transform .2s, box-shadow .2s;
+  }
+  .wsp-fab:hover{
+    transform: translateY(-2px);
+    box-shadow: 0 18px 40px -10px color-mix(in oklch, var(--wsp) 60%, transparent),
+                0 6px 16px -4px rgba(0,0,0,0.16);
+  }
+  .wsp-fab svg{ width: 22px; height: 22px; flex-shrink: 0; }
+  .wsp-fab .txt{ line-height: 1.1; }
+  .wsp-fab .txt small{ display:block; font-size: 11px; font-weight: 400; opacity: 0.85; }
+  @media (max-width: 560px){
+    .wsp-fab{ right: 16px; bottom: 16px; padding: 12px 16px 12px 14px; }
+    .wsp-fab .txt small{ display: none; }
+  }
+
+  /* ————— ornamental rule ————— */
+  .rule{
+    display:flex; align-items:center; gap: 14px;
+    color: var(--sage); font-family: var(--serif); font-style: italic;
+  }
+  .rule::before, .rule::after{
+    content:""; flex:1; height:1px; background: var(--line);
+  }
+</style>
+</head>
+<body>
+
+<!-- ——————————————— NAV ——————————————— -->
+<nav class="top">
+  <div class="wrap">
+    <div class="brand">
+      Dr. Julio <em>Sepúlveda</em>
+      <small>Ginecología</small>
+    </div>
+    <ul>
+      <li><a href="#sobre">Sobre el doctor</a></li>
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#enfoque">Enfoque</a></li>
+      <li><a href="#faq">Preguntas</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+    <a class="nav-cta" href="#contacto">Agendar evaluación →</a>
+  </div>
+</nav>
+
+<!-- ——————————————— HERO ——————————————— -->
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Uroginecología · Piso pélvico</div>
+      <h1 class="display">
+        Cuidado ginecológico integral, <em>cercano</em> y confidencial.
+      </h1>
+      <p class="lede">
+        Brindo atención ginecológica enfocada en la prevención, el diagnóstico y el
+        cuidado de la salud femenina en cada etapa de la vida. Mi subespecialidad
+        en uroginecología y piso pélvico busca ayudarte a recuperar tu calidad
+        de vida, sin miedo ni limitaciones.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#contacto">Agendar evaluación</a>
+        <a class="btn btn-ghost" href="#servicios">Ver especialidades</a>
+      </div>
+    </div>
+    <div class="portrait">
+      <img src="assets/dr-julio.png" alt="Retrato del Dr. Julio Sepúlveda" />
+      <div class="portrait-tag">
+        Dr. Julio Sepúlveda
+        <span>Ginecólogo · Uroginecólogo</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ——————————————— QUICK FACTS ——————————————— -->
+<div class="facts">
+  <div class="wrap">
+    <div class="fact">
+      <div class="fact-num">Uro<em>gin.</em></div>
+      <div class="fact-label">Subespecialidad en piso pélvico y uroginecología</div>
+    </div>
+    <div class="fact">
+      <div class="fact-num">Mín. <em>invasivo</em></div>
+      <div class="fact-label">Laparoscopía e histeroscopía cuando es posible</div>
+    </div>
+    <div class="fact">
+      <div class="fact-num">Clínica <em>Meds</em></div>
+      <div class="fact-label">Atención en un centro de referencia en Chile</div>
+    </div>
+    <div class="fact">
+      <div class="fact-num">$35–60<em>K</em></div>
+      <div class="fact-label">Valor referencial de consulta particular</div>
+    </div>
+  </div>
+</div>
+
+<!-- ——————————————— ABOUT ——————————————— -->
+<section id="sobre">
+  <div class="wrap">
+    <div class="s-label"><span class="dot"></span> Sobre el doctor</div>
+    <h2 class="section-title">
+      Una mirada <em>integral</em> del bienestar femenino.
+    </h2>
+    <div class="about-grid">
+      <div>
+        <p class="s-lede">
+          El Dr. Julio Sepúlveda es ginecólogo con subespecialidad en
+          uroginecología y piso pélvico, con una práctica orientada al
+          acompañamiento empático y a la calidad de vida de cada paciente.
+        </p>
+        <ul class="creds">
+          <li><span>Ginecología general</span><span>Consulta integral</span></li>
+          <li><span>Uroginecología</span><span>Subespecialidad</span></li>
+          <li><span>Piso pélvico</span><span>Manejo integral</span></li>
+          <li><span>Cirugía mín. invasiva</span><span>Laparoscopía · Histeroscopía</span></li>
+          <li><span>Clínica Meds</span><span>Centro de atención</span></li>
+        </ul>
+      </div>
+      <div class="about-copy">
+        <p>
+          <strong>Mi enfoque va más allá de la cirugía.</strong> Trabajo con un manejo
+          integral del piso pélvico que incluye prevención, rehabilitación y, cuando
+          es necesario, procedimientos quirúrgicos mínimamente invasivos. Creo que
+          cada paciente merece ser escuchada sin juicios.
+        </p>
+        <p>
+          Muchas mujeres viven en silencio síntomas que afectan su día a día —incontinencia,
+          molestias, prolapso— porque sienten que su problema no tiene solución o que
+          es algo que deben aceptar. <strong>No lo es.</strong> La mayoría de las pacientes
+          mejora significativamente con el tratamiento adecuado.
+        </p>
+        <p>
+          Mi compromiso es acompañarte con empatía, discreción y lenguaje sencillo,
+          para que entiendas tus opciones y puedas decidir con tranquilidad.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ——————————————— SERVICES ——————————————— -->
+<section id="servicios">
+  <div class="wrap">
+    <div class="s-label"><span class="dot"></span> Servicios</div>
+    <h2 class="section-title">Áreas de <em>atención</em>.</h2>
+    <p class="s-lede">
+      Atención ginecológica completa, con especial dedicación a condiciones del
+      piso pélvico que muchas pacientes enfrentan en silencio.
+    </p>
+
+    <div class="svc-grid">
+      <article class="svc">
+        <div class="svc-num">01 / Subespecialidad</div>
+        <h3>Uroginecología</h3>
+        <p>Evaluación y manejo de condiciones urinarias y del piso pélvico en la mujer,
+        con enfoque funcional y conservador antes que quirúrgico cuando es posible.</p>
+      </article>
+      <article class="svc">
+        <div class="svc-num">02 / Piso pélvico</div>
+        <h3>Prolapso genital</h3>
+        <p>Diagnóstico, rehabilitación y tratamiento del prolapso de los órganos
+        pélvicos, adaptado al grado, la edad y los objetivos de cada paciente.</p>
+      </article>
+      <article class="svc">
+        <div class="svc-num">03 / Piso pélvico</div>
+        <h3>Incontinencia urinaria</h3>
+        <p>Evaluación completa y opciones terapéuticas para las distintas formas
+        de incontinencia, priorizando recuperar el control y la tranquilidad.</p>
+      </article>
+      <article class="svc">
+        <div class="svc-num">04 / Ginecología</div>
+        <h3>Ginecología general</h3>
+        <p>Control preventivo, PAP, ecografía ginecológica, manejo de patología
+        benigna y acompañamiento en cada etapa de la vida.</p>
+      </article>
+      <article class="svc">
+        <div class="svc-num">05 / Anticoncepción</div>
+        <h3>Métodos anticonceptivos</h3>
+        <p>Consejería personalizada sobre métodos hormonales, DIU y otras opciones,
+        según tu historia clínica, estilo de vida y planes.</p>
+      </article>
+      <article class="svc">
+        <div class="svc-num">06 / Quirófano</div>
+        <h3>Procedimientos mín. invasivos</h3>
+        <p>Laparoscopía e histeroscopía ginecológica: menor dolor, menor tiempo
+        de recuperación y retorno más rápido a la vida normal.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ——————————————— APPROACH ——————————————— -->
+<section id="enfoque">
+  <div class="wrap">
+    <div class="s-label"><span class="dot"></span> Enfoque clínico</div>
+    <h2 class="section-title">
+      Tratar a la <em>persona</em>, no solo el síntoma.
+    </h2>
+    <p class="s-lede">
+      Cinco principios guían mi consulta. Son la razón por la que muchas pacientes
+      llegan después de años de sentirse desatendidas.
+    </p>
+
+    <div class="approach-grid">
+      <div class="diff">
+        <div class="diff-k">— 01</div>
+        <h3>Escucha sin juicio</h3>
+        <p>Toda consulta es válida. Los síntomas del piso pélvico se viven en silencio
+        con demasiada frecuencia; aquí no hay preguntas incómodas.</p>
+      </div>
+      <div class="diff">
+        <div class="diff-k">— 02</div>
+        <h3>Manejo integral</h3>
+        <p>Combinamos prevención, rehabilitación, kinesiología de piso pélvico y
+        cirugía. La operación nunca es el primer paso, ni el único camino.</p>
+      </div>
+      <div class="diff">
+        <div class="diff-k">— 03</div>
+        <h3>Mínima invasividad</h3>
+        <p>Cuando la cirugía es necesaria, priorizamos técnicas laparoscópicas e
+        histeroscópicas: menos dolor, menos días de recuperación.</p>
+      </div>
+      <div class="diff">
+        <div class="diff-k">— 04</div>
+        <h3>Decisión informada</h3>
+        <p>Te explico tus opciones en lenguaje sencillo, con riesgos, expectativas
+        y alternativas claras, para que decidas con tranquilidad.</p>
+      </div>
+      <div class="diff">
+        <div class="diff-k">— 05</div>
+        <h3>Calidad de vida</h3>
+        <p>El objetivo de fondo es uno solo: que vuelvas a hacer ejercicio, viajar,
+        reír y tener una vida sexual plena, sin miedo ni limitaciones.</p>
+      </div>
+      <div class="diff">
+        <div class="diff-k">— 06</div>
+        <h3>Honestidad clínica</h3>
+        <p>No prometo resultados 100% garantizados. Sí puedo decirte que la mayoría
+        de las pacientes mejora significativamente con tratamiento adecuado.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ——————————————— PULLQUOTE ——————————————— -->
+<section class="pull">
+  <div class="wrap">
+    <blockquote>
+      “Muchas pacientes llegan creyendo que su problema no tiene solución.
+      <em>La mayoría de las veces, sí la tiene</em> — y el camino empieza con
+      una conversación.”
+    </blockquote>
+    <div class="attr">— Dr. Julio Sepúlveda</div>
+  </div>
+</section>
+
+<!-- ——————————————— FAQ ——————————————— -->
+<section id="faq">
+  <div class="wrap">
+    <div class="s-label"><span class="dot"></span> Preguntas frecuentes</div>
+    <h2 class="section-title">Dudas que muchas pacientes <em>comparten</em>.</h2>
+
+    <div class="faq-list">
+      <details class="faq">
+        <summary>¿Quedaré realmente bien después del tratamiento?</summary>
+        <div class="faq-body">
+          La mayoría de las pacientes mejora significativamente sus síntomas, con
+          bajo riesgo de complicaciones y resultados duraderos. Ningún tratamiento
+          es 100% definitivo, por eso evaluamos tu caso en detalle y conversamos
+          expectativas realistas antes de tomar cualquier decisión.
+        </div>
+      </details>
+      <details class="faq">
+        <summary>¿Podré volver a hacer ejercicio y tener una vida sexual normal?</summary>
+        <div class="faq-body">
+          Ese es precisamente el objetivo del tratamiento: mejorar síntomas y ayudarte
+          a recuperar bienestar, funcionalidad y calidad de vida. Los tiempos y
+          recomendaciones específicas dependen de la evaluación médica individual.
+        </div>
+      </details>
+      <details class="faq">
+        <summary>¿Cuánto cuesta la consulta?</summary>
+        <div class="faq-body">
+          La consulta particular tiene un valor referencial entre $35.000 y $60.000.
+          Se atiende en Clínica Meds; también aplican coberturas según tu previsión.
+        </div>
+      </details>
+      <details class="faq">
+        <summary>¿Siempre hay que operar?</summary>
+        <div class="faq-body">
+          No. El enfoque es integral: muchas pacientes mejoran con kinesiología de
+          piso pélvico, manejo médico y cambios conductuales. La cirugía es una
+          herramienta más —cuando corresponde— y siempre buscamos la alternativa
+          mínimamente invasiva.
+        </div>
+      </details>
+      <details class="faq">
+        <summary>¿Tengo que vivir con incontinencia o prolapso?</summary>
+        <div class="faq-body">
+          No. Son condiciones frecuentes y tratables. Muchas pacientes llegan
+          después de años creyendo que es algo con lo que deben convivir; casi
+          siempre es posible mejorar considerablemente la situación.
+        </div>
+      </details>
+      <details class="faq">
+        <summary>¿Cómo agendo una hora?</summary>
+        <div class="faq-body">
+          Puedes pedir una evaluación uroginecológica en Clínica Meds a través de
+          su call center (+56 2 2499 6400) o directamente en
+          <a href="https://www.meds.cl/" target="_blank" rel="noopener" style="text-decoration:underline;">meds.cl</a>.
+          También puedes escribirnos por WhatsApp usando el botón de esta página.
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ——————————————— CONTACT ——————————————— -->
+<section id="contacto">
+  <div class="wrap">
+    <div class="s-label"><span class="dot"></span> Agendar consulta</div>
+    <h2 class="section-title">Dar el <em>primer paso</em> hoy.</h2>
+    <p class="s-lede" style="color: color-mix(in oklch, var(--bg) 75%, transparent); max-width: 56ch;">
+      La evaluación uroginecológica se realiza en Clínica Meds. Puedes reservar tu hora
+      por cualquiera de estas vías —lo importante es partir.
+    </p>
+
+    <div class="contact-grid">
+      <div>
+        <div class="contact-card">
+          <div class="k">WhatsApp · Secretaría</div>
+          <div class="v"><a href="https://wa.me/56921925719?text=Hola%2C%20quisiera%20agendar%20una%20evaluaci%C3%B3n%20con%20el%20Dr.%20Julio%20Sep%C3%BAlveda" target="_blank" rel="noopener">+56 9 2192 5719</a></div>
+          <div class="sub">Respuesta dentro del horario hábil</div>
+        </div>
+        <div class="contact-card">
+          <div class="k">Call center · Clínica Meds</div>
+          <div class="v"><a href="tel:+56224996400">+56 2 2499 6400</a></div>
+          <div class="sub">Agendamiento directo por teléfono</div>
+        </div>
+        <div class="contact-card">
+          <div class="k">Reserva en línea</div>
+          <div class="v"><a href="https://www.meds.cl/" target="_blank" rel="noopener">meds.cl</a></div>
+          <div class="sub">Selecciona evaluación uroginecológica</div>
+        </div>
+      </div>
+      <div class="contact-note">
+        <h4>¿No sabes por dónde empezar?</h4>
+        <p>
+          Escríbeme por WhatsApp. Te oriento con empatía, sin compromiso,
+          y te ayudo a reservar la hora que mejor te acomode en Clínica Meds.
+          Toda consulta es bienvenida —y confidencial.
+        </p>
+        <a class="btn-clay" href="https://wa.me/56921925719?text=Hola%2C%20quisiera%20agendar%20una%20evaluaci%C3%B3n%20con%20el%20Dr.%20Julio%20Sep%C3%BAlveda" target="_blank" rel="noopener">
+          Escribir por WhatsApp →
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ——————————————— FOOTER ——————————————— -->
+<footer>
+  <div class="wrap">
+    <div class="brand">Dr. Julio <em style="color: var(--clay); font-style: italic;">Sepúlveda</em> <small>Ginecología · Uroginecología</small></div>
+    <div>© 2026 · Atención en Clínica Meds, Santiago de Chile</div>
+  </div>
+</footer>
+
+<!-- ——————————————— WSP FAB ——————————————— -->
+<a class="wsp-fab" href="https://wa.me/56921925719?text=Hola%2C%20quisiera%20agendar%20una%20evaluaci%C3%B3n%20con%20el%20Dr.%20Julio%20Sep%C3%BAlveda" target="_blank" rel="noopener" aria-label="Agendar por WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.693.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/>
+  </svg>
+  <span class="txt">
+    Agendar por WhatsApp
+    <small>+56 9 2192 5719</small>
+  </span>
+</a>
+
+</body>
+</html>
