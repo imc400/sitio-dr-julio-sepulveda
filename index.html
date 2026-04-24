@@ -171,7 +171,7 @@
     background: var(--bg-2);
   }
   .facts .wrap{
-    display: grid; grid-template-columns: repeat(4, 1fr);
+    display: grid; grid-template-columns: repeat(3, 1fr);
     gap: 0;
   }
   .fact{
@@ -191,9 +191,9 @@
     letter-spacing: 0.01em;
   }
   @media (max-width: 760px){
-    .facts .wrap{ grid-template-columns: repeat(2, 1fr); }
-    .fact:nth-child(2){ border-right: none; }
-    .fact:nth-child(3), .fact:nth-child(4){ border-top: 1px solid var(--line); }
+    .facts .wrap{ grid-template-columns: 1fr; }
+    .fact{ border-right: none; border-bottom: 1px solid var(--line); padding-left: 0 !important; }
+    .fact:last-child{ border-bottom: none; }
   }
 
   /* ————— SECTION BASE ————— */
@@ -484,10 +484,12 @@
         Cuidado ginecológico integral, <em>cercano</em> y confidencial.
       </h1>
       <p class="lede">
-        Brindo atención ginecológica enfocada en la prevención, el diagnóstico y el
-        cuidado de la salud femenina en cada etapa de la vida. Mi subespecialidad
-        en uroginecología y piso pélvico busca ayudarte a recuperar tu calidad
-        de vida, sin miedo ni limitaciones.
+        El Dr. Julio Sepúlveda es ginecólogo especialista en uroginecología y piso pélvico.
+        Su práctica está orientada al manejo de problemas frecuentes del piso pélvico —pérdida
+        de orina, sensación de “bulto” vaginal, dolor pélvico crónico y dificultades para
+        controlar los gases o las deposiciones, entre otros—. Su enfoque se basa en escuchar,
+        comprender y acompañar a cada paciente con un trato cercano, centrado en mejorar su
+        calidad de vida a través de tratamientos conservadores y, cuando es necesario, quirúrgicos.
       </p>
       <div class="cta-row">
         <a class="btn btn-primary" href="#contacto">Agendar evaluación</a>
@@ -519,10 +521,6 @@
       <div class="fact-num">Clínica <em>Meds</em></div>
       <div class="fact-label">Atención en un centro de referencia en Chile</div>
     </div>
-    <div class="fact">
-      <div class="fact-num">$35–60<em>K</em></div>
-      <div class="fact-label">Valor referencial de consulta particular</div>
-    </div>
   </div>
 </div>
 
@@ -536,15 +534,14 @@
     <div class="about-grid">
       <div>
         <p class="s-lede">
-          El Dr. Julio Sepúlveda es ginecólogo con subespecialidad en
-          uroginecología y piso pélvico, con una práctica orientada al
-          acompañamiento empático y a la calidad de vida de cada paciente.
+          El Dr. Julio Sepúlveda es ginecólogo con subespecialidad en uroginecología y piso
+          pélvico, con una práctica orientada al acompañamiento empático y a mejorar la
+          calidad de vida de cada paciente, sin miedo ni limitaciones.
         </p>
         <ul class="creds">
           <li><span>Ginecología general</span><span>Consulta integral</span></li>
-          <li><span>Uroginecología</span><span>Subespecialidad</span></li>
-          <li><span>Piso pélvico</span><span>Manejo integral</span></li>
-          <li><span>Cirugía mín. invasiva</span><span>Laparoscopía · Histeroscopía</span></li>
+          <li><span>Uroginecología y piso pélvico</span><span>Subespecialidad</span></li>
+          <li><span>Cirugía mínimamente invasiva</span><span>Laparoscopía · Histeroscopía</span></li>
           <li><span>Clínica Meds</span><span>Centro de atención</span></li>
         </ul>
       </div>
@@ -553,17 +550,19 @@
           <strong>Mi enfoque va más allá de la cirugía.</strong> Trabajo con un manejo
           integral del piso pélvico que incluye prevención, rehabilitación y, cuando
           es necesario, procedimientos quirúrgicos mínimamente invasivos. Creo que
-          cada paciente merece ser escuchada sin juicios.
+          cada paciente merece ser escuchada sin juicios y recuperar su vida.
         </p>
         <p>
-          Muchas mujeres viven en silencio síntomas que afectan su día a día —incontinencia,
-          molestias, prolapso— porque sienten que su problema no tiene solución o que
-          es algo que deben aceptar. <strong>No lo es.</strong> La mayoría de las pacientes
+          Muchas mujeres viven en silencio síntomas que afectan su día a día, como
+          pérdidas de orina, sensación de peso o “bulto” en la zona genital, o molestias
+          en la pelvis. Muchas veces creen que no tienen solución o que es algo normal
+          con la edad. <strong>Pero no es así.</strong> Con un diagnóstico adecuado y
+          el tratamiento correcto, la gran mayoría puede mejorar de forma significativa.
+        </p>
+        <p>
+          Otras lo asumen como el precio que deben pagar por tener hijos o por envejecer
+          —y tampoco es así—. Su problema tiene solución: la mayoría de las pacientes
           mejora significativamente con el tratamiento adecuado.
-        </p>
-        <p>
-          Mi compromiso es acompañarte con empatía, discreción y lenguaje sencillo,
-          para que entiendas tus opciones y puedas decidir con tranquilidad.
         </p>
       </div>
     </div>
@@ -576,46 +575,47 @@
     <div class="s-label"><span class="dot"></span> Servicios</div>
     <h2 class="section-title">Áreas de <em>atención</em>.</h2>
     <p class="s-lede">
-      Atención ginecológica completa, con especial dedicación a condiciones del
-      piso pélvico que muchas pacientes enfrentan en silencio.
+      Atención ginecológica completa, con especial dedicación a condiciones del piso pélvico.
     </p>
 
     <div class="svc-grid">
       <article class="svc">
         <div class="svc-num">01 / Subespecialidad</div>
         <h3>Uroginecología</h3>
-        <p>Evaluación y manejo de condiciones urinarias y del piso pélvico en la mujer,
-        con enfoque funcional y conservador antes que quirúrgico cuando es posible.</p>
+        <p>Evaluación y manejo de las patologías del piso pélvico en la mujer,
+        con un abordaje integral.</p>
       </article>
       <article class="svc">
         <div class="svc-num">02 / Piso pélvico</div>
         <h3>Prolapso genital</h3>
-        <p>Diagnóstico, rehabilitación y tratamiento del prolapso de los órganos
-        pélvicos, adaptado al grado, la edad y los objetivos de cada paciente.</p>
+        <p>Diagnóstico, rehabilitación y tratamiento del prolapso de los órganos pélvicos.</p>
       </article>
       <article class="svc">
         <div class="svc-num">03 / Piso pélvico</div>
         <h3>Incontinencia urinaria</h3>
-        <p>Evaluación completa y opciones terapéuticas para las distintas formas
-        de incontinencia, priorizando recuperar el control y la tranquilidad.</p>
+        <p>Evaluación y tratamiento para las distintas formas de incontinencia urinaria,
+        priorizando recuperar el control de tu vejiga y de tu vida.</p>
       </article>
       <article class="svc">
         <div class="svc-num">04 / Ginecología</div>
         <h3>Ginecología general</h3>
-        <p>Control preventivo, PAP, ecografía ginecológica, manejo de patología
-        benigna y acompañamiento en cada etapa de la vida.</p>
+        <p>Cuidado ginecológico integral: prevención, diagnóstico oportuno con ecografía,
+        manejo de patologías benignas y acompañamiento continuo a lo largo de toda la
+        vida de la mujer.</p>
       </article>
       <article class="svc">
         <div class="svc-num">05 / Anticoncepción</div>
         <h3>Métodos anticonceptivos</h3>
-        <p>Consejería personalizada sobre métodos hormonales, DIU y otras opciones,
-        según tu historia clínica, estilo de vida y planes.</p>
+        <p>Te ayudo a elegir el método más adecuado para ti, explicando de forma clara
+        todas las opciones —hormonales, DIU y otras— según tu salud, tu estilo de vida
+        y tus planes.</p>
       </article>
       <article class="svc">
         <div class="svc-num">06 / Quirófano</div>
         <h3>Procedimientos mín. invasivos</h3>
-        <p>Laparoscopía e histeroscopía ginecológica: menor dolor, menor tiempo
-        de recuperación y retorno más rápido a la vida normal.</p>
+        <p>Cirugía ginecológica mínimamente invasiva: técnicas como laparoscopía e
+        histeroscopía permiten una recuperación más rápida y menos molestias, con un
+        regreso más precoz a la vida diaria.</p>
       </article>
     </div>
   </div>
@@ -708,13 +708,6 @@
           Ese es precisamente el objetivo del tratamiento: mejorar síntomas y ayudarte
           a recuperar bienestar, funcionalidad y calidad de vida. Los tiempos y
           recomendaciones específicas dependen de la evaluación médica individual.
-        </div>
-      </details>
-      <details class="faq">
-        <summary>¿Cuánto cuesta la consulta?</summary>
-        <div class="faq-body">
-          La consulta particular tiene un valor referencial entre $35.000 y $60.000.
-          Se atiende en Clínica Meds; también aplican coberturas según tu previsión.
         </div>
       </details>
       <details class="faq">
